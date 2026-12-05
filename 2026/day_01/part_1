@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+sort -n 1.txt | uniq -c | sort -n | tail -n 3 | cut -d ' ' -f5 | paste -sd\* - | bc
