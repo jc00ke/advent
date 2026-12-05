@@ -25,13 +25,21 @@ defmodule Day03 do
   def part_01(banks) do
     prep(banks)
     |> Enum.map(fn bank ->
-      Enum.reduce(bank, %{first: 0, second: nil, last: 0, dir: nil}, fn _battery, acc ->
-        acc
-      end)
+      p1(bank)
     end)
+  end
+
+  def p1([]), do: []
+
+  def p1(bank) do
+    [battery | rest] = bank
+    IO.inspect({battery, rest})
+    p1(rest)
   end
 end
 
-Day03.data(:test)
-|> Day03.part_01()
+# Day03.data(:test)
+# |> Day03.part_01()
+
+Day03.p1([9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1])
 ```
